@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF6B1A">
+<title id="pageTitle">مكتبة المحاضرات - MY EXAMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B1A;
+    --orange-dark: #E55A0F;
+    --orange-light: #FFE5D4;
+    --cream: #FFF9F2;
+    --ink: #1A1410;
+    --ink-soft: #4A3F35;
+    --line: #E8DDD0;
+    --green: #2D8659;
+    --red: #C8392F;
+    --blue: #2C5F8D;
+    --yellow: #F4B942;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    direction: rtl;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    padding: 50px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: rgba(255,255,255,0.05);
+    transform: rotate(25deg);
+  }
+
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 6px;
+    opacity: 0.9;
+    margin-bottom: 22px;
+    display: inline-block;
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero h1 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: clamp(28px, 7vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 4vw, 20px);
+    opacity: 0.95;
+    margin-bottom: 25px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .meta-item {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .nav-tabs {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--line);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+  }
+
+  /* غطاء التدرج اللوني على الجوانب — يخلي المستخدم يحس إنو في محتوى مخفي */
+  .nav-tabs::before,
+  .nav-tabs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35px;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s;
+  }
+
+  .nav-tabs::before {
+    right: 0;
+    background: linear-gradient(to left, white 20%, rgba(255,255,255,0));
+  }
+
+  .nav-tabs::after {
+    left: 0;
+    background: linear-gradient(to right, white 20%, rgba(255,255,255,0));
+  }
+
+  /* السهم المتحرك يمين — تلميح إنك تقدر تسحب */
+  .nav-tabs::after {
+    left: 0;
+    background: linear-gradient(to right, white 20%, rgba(255,255,255,0));
+  }
+
+  .nav-scroll-hint {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    color: var(--orange);
+    font-size: 18px;
+    pointer-events: none;
+    animation: nudgeArrow 1.6s ease-in-out infinite;
+    background: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(255,107,26,0.25);
+  }
+
+  @keyframes nudgeArrow {
+    0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.6; }
+    50% { transform: translateY(-50%) translateX(-6px); opacity: 1; }
+  }
+
+  /* لما المستخدم يبدأ يسحب أو يوصل لآخر التابات، اخفي السهم */
+  .nav-tabs.scrolled .nav-scroll-hint { opacity: 0; }
+  .nav-tabs.scrolled-end::after { opacity: 0; }
+  .nav-tabs.scrolled-start::before { opacity: 0; }
+
+  .nav-tabs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+
+  .nav-tab:hover { color: var(--orange); }
+
+  .nav-tab.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 18px;
+  }
+
+  /* فاصل واضح بين الأقسام الكبيرة داخل نفس التاب */
+  .section > h3 + *,
+  .section > h2 + * { margin-top: 0; }
+
+  .section > h3 {
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 2px dashed var(--orange-light);
+  }
+
+  .section > h3:first-child {
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+h2 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 6vw, 34px);
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding: 14px 18px 14px 14px;
+    background: linear-gradient(90deg, var(--orange-light) 0%, transparent 100%);
+    border-right: 6px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    line-height: 1.3;
+  }
+
+  .section-intro {
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    font-size: 14.5px;
+    padding-right: 19px;
+    line-height: 1.7;
+  }
+
+  h3 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(19px, 4.8vw, 24px);
+    color: var(--orange-dark);
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--orange-light);
+  }
+
+  h3::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--orange-light);
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(16px, 4vw, 19px);
+    color: var(--ink);
+    margin: 22px 0 12px;
+    line-height: 1.4;
+    padding-right: 10px;
+    border-right: 3px solid var(--orange);
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(255,107,26,0.08);
+    border: 1px solid var(--line);
+    word-wrap: break-word;
+    position: relative;
+  }
+
+  .card + .card { margin-top: 8px; }
+
+  .card-highlight {
+    background: linear-gradient(135deg, var(--orange-light) 0%, white 100%);
+    border-right: 5px solid var(--orange);
+  }
+
+  /* لما يكون عنوان h3 أو h4 جوا الكارد، صغّر مسافتو فوق */
+  .card > h3:first-child,
+  .card > h4:first-child { margin-top: 0; }
+
+  .info-box {
+    background: var(--orange-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    border-right: 4px solid var(--orange);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .info-box.warning {
+    background: #FFF4E5;
+    border-right-color: var(--yellow);
+  }
+
+  .info-box.danger {
+    background: #FFE8E5;
+    border-right-color: var(--red);
+  }
+
+  .info-box.success {
+    background: #E8F5EE;
+    border-right-color: var(--green);
+  }
+
+  ul, ol { padding-right: 22px; margin: 12px 0; }
+  li { margin-bottom: 10px; line-height: 1.8; font-size: 15px; }
+
+  p { font-size: 15px; line-height: 1.8; margin-bottom: 10px; }
+
+  ul.fancy { list-style: none; padding-right: 0; }
+  ul.fancy li {
+    position: relative;
+    padding-right: 28px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+  ul.fancy li:last-child { border-bottom: none; padding-bottom: 0; }
+  ul.fancy li::before {
+    content: '◀';
+    color: var(--orange);
+    position: absolute;
+    right: 0;
+    top: 4px;
+    font-size: 12px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 380px;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--orange);
+    color: white;
+    padding: 12px 14px;
+    text-align: right;
+    font-weight: 700;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: var(--orange-light); }
+
+  .mindmap {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 22px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .mindmap-center {
+    background: var(--orange);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: clamp(16px, 4.5vw, 20px);
+    font-weight: 700;
+    margin: 0 auto 20px;
+    max-width: 350px;
+    box-shadow: 0 6px 20px rgba(255,107,26,0.3);
+    line-height: 1.3;
+  }
+
+  .mindmap-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .mindmap-branch {
+    background: var(--cream);
+    border: 2px solid var(--orange-light);
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .mindmap-branch:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  .mindmap-branch h5 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    color: var(--orange-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.3;
+  }
+
+  .mindmap-branch h5 .icon {
+    width: 28px;
+    height: 28px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .mindmap-branch ul {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding-right: 15px;
+    margin: 0;
+  }
+
+  .mindmap-branch ul li { margin-bottom: 5px; line-height: 1.5; }
+
+  .quiz-controls {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .quiz-stats {
+    flex: 1;
+    min-width: 100%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 600px) {
+    .quiz-stats { min-width: 200px; }
+  }
+
+  .stat {
+    background: var(--orange-light);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .stat strong { color: var(--orange-dark); font-size: 17px; }
+
+  .btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .btn:hover { background: var(--orange-dark); }
+  .btn:active { transform: scale(0.97); }
+  .btn-outline {
+    background: transparent;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+  }
+  .btn-outline:hover { background: var(--orange); color: white; }
+
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--line);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    background: var(--orange);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .q-type {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 9px; }
+
+  .option {
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.5;
+  }
+
+  .option:hover { border-color: var(--orange); background: white; }
+  .option:active { transform: scale(0.98); }
+
+  .option-letter {
+    width: 26px;
+    height: 26px;
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .option.correct {
+    background: #E8F5EE;
+    border-color: var(--green);
+  }
+
+  .option.correct .option-letter {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  .option.wrong {
+    background: #FFE8E5;
+    border-color: var(--red);
+  }
+
+  .option.wrong .option-letter {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  .explanation {
+    background: var(--orange-light);
+    border-right: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-top: 13px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .explanation.show { display: block; animation: fadeIn 0.3s; }
+
+  .explanation strong {
+    color: var(--orange-dark);
+    display: block;
+    margin-bottom: 5px;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  .tf-options { display: flex; gap: 10px; }
+  .tf-option {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: var(--cream);
+    font-weight: 700;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 15px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tf-option:hover { border-color: var(--orange); }
+  .tf-option:active { transform: scale(0.98); }
+  .tf-option.correct { background: #E8F5EE; border-color: var(--green); color: var(--green); }
+  .tf-option.wrong { background: #FFE8E5; border-color: var(--red); color: var(--red); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  @media (min-width: 600px) {
+    .compare-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+  }
+
+  .compare-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border-top: 5px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .compare-card.acute { border-top-color: var(--red); }
+  .compare-card.chronic { border-top-color: var(--blue); }
+  .compare-card.benign { border-top-color: var(--green); }
+  .compare-card.malignant { border-top-color: var(--red); }
+
+  .compare-card h4 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  footer .brand-name {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .score-display {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 25px 20px;
+    margin-bottom: 22px;
+    text-align: center;
+    display: none;
+  }
+
+  .score-display.show { display: block; }
+
+  .score-display .big-score {
+    font-size: clamp(42px, 12vw, 56px);
+    font-weight: 900;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 13px;
+    background: white;
+    border-radius: 10px;
+    border-right: 4px solid var(--orange);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .flow-step-num {
+    background: var(--orange);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  /* Touch optimization */
+  @media (hover: none) {
+    .option:hover, .tf-option:hover, .nav-tab:hover, .btn:hover {
+      background: initial;
+      border-color: initial;
+    }
+    .mindmap-branch:hover { transform: none; border-color: var(--orange-light); }
+  }
+
+  /* Small mobile (≤ 400px) */
+  @media (max-width: 400px) {
+    .hero { padding: 35px 16px 45px; }
+    main { padding: 25px 14px; }
+    .nav-tab { padding: 14px 14px; font-size: 13.5px; }
+    .card, .question-card, .mindmap { padding: 16px; }
+    .mindmap-branches { gap: 10px; }
+    .mindmap-branch { padding: 12px; }
+    .compare-card { padding: 15px; }
+    .info-box { padding: 12px 14px; }
+    .stat { font-size: 12.5px; padding: 6px 10px; }
+    .stat strong { font-size: 15px; }
+    .btn { padding: 9px 14px; font-size: 13px; min-width: 110px; }
+    .q-text { font-size: 14.5px; }
+    .option { padding: 11px 13px; font-size: 14px; }
+    .option-letter { width: 24px; height: 24px; font-size: 12px; }
+    table { font-size: 13px; min-width: 320px; }
+    th, td { padding: 10px 12px; }
+  }
+
+  /* Tablet & up */
+  @media (min-width: 768px) {
+    .hero { padding: 60px 30px 80px; }
+    main { padding: 50px 30px; }
+    .nav-tab { padding: 18px 24px; font-size: 16px; }
+    .card, .question-card, .mindmap { padding: 28px; }
+    .mindmap-branch h5 { font-size: 17px; }
+    .mindmap-branch ul { font-size: 14px; }
+    .q-text { font-size: 17px; }
+    .option { font-size: 15px; padding: 14px 18px; }
+    li, p, .section-intro { font-size: 15.5px; }
+  }
+
+  /* ============================================================
+     LIBRARY (الفهرس)
+     ============================================================ */
+  .library-wrap { display: block; }
+  .library-wrap.hidden { display: none; }
+  .lecture-view { display: none; }
+  .lecture-view.active { display: block; }
+
+  .library-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 22px;
+    background: white;
+    padding: 14px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .library-controls .count-info {
+    flex: 1;
+    min-width: 140px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .library-controls .count-info strong {
+    color: var(--orange-dark);
+    font-size: 18px;
+  }
+
+  .lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .lecture-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 4px 20px rgba(255,107,26,0.08);
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lecture-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+    box-shadow: 0 8px 24px rgba(255,107,26,0.18);
+  }
+
+  .lecture-card.selected {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, var(--orange-light) 0%, white 70%);
+  }
+
+  .lecture-card .lec-num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lecture-card .lec-icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .lecture-card .lec-title {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .lecture-card .lec-subtitle {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .lecture-card .lec-open {
+    margin-top: auto;
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lecture-card .lec-check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .multi-mode .lecture-card .lec-check { display: flex; }
+  .lecture-card.selected .lec-check {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .lecture-card.selected .lec-check::after { content: '✓'; }
+
+  .multi-mode .lecture-card .lec-open { display: none; }
+
+  .back-bar {
+    background: white;
+    border-bottom: 2px solid var(--line);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .back-btn {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .back-btn:hover { background: var(--orange); color: white; }
+
+  .lec-current-title {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 14.5px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lecture-divider {
+    margin: 30px 0 18px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    border-radius: 12px;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 14px rgba(255,107,26,0.25);
+  }
+
+  .lecture-divider:first-child { margin-top: 0; }
+
+  .loading {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  .loading::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--orange-light);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-left: 10px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 400px) {
+    .lectures-grid { grid-template-columns: 1fr; gap: 12px; }
+    .lecture-card { padding: 16px 14px; }
+    .lecture-card .lec-icon { font-size: 30px; }
+    .lecture-card .lec-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LIBRARY VIEW (الفهرس)
+     ============================================================ -->
+<div id="libraryView" class="library-wrap">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="brand">M Y · E X A M S</div>
+      <h1>مكتبة المحاضرات</h1>
+      <p class="hero-subtitle">الكيمياء الحيوية - جامعة الحواش الخاصة HPU</p>
+      <div class="hero-meta">
+        <span class="meta-item">📚 <span id="libCount">0</span> محاضرات</span>
+        <span class="meta-item">🎓 السنة الأولى والثانية</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="library-controls">
+      <div class="count-info">المحدد: <strong id="selectedCount">0</strong></div>
+      <button class="btn btn-outline" id="multiToggleBtn" onclick="toggleMultiMode()">اختيار متعدد</button>
+      <button class="btn" id="openSelectedBtn" onclick="openSelected()" style="display:none">فتح المحدد</button>
+    </div>
+    <div class="lectures-grid" id="lecturesGrid"></div>
+  </main>
+
+  <footer>
+    <div class="brand-name">M Y · E X A M S</div>
+    <p style="margin-top: 10px; opacity: 0.7;">منصة تعليمية - جامعة الحواش الخاصة</p>
+    <p style="margin-top: 5px; opacity: 0.5; font-size: 13px;">مكتبة محاضرات الكيمياء الحيوية</p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     LECTURE VIEW (عرض المحاضرة)
+     ============================================================ -->
+<div id="lectureView" class="lecture-view">
+  <div class="back-bar">
+    <button class="back-btn" onclick="backToLibrary()">→ العودة للمكتبة</button>
+    <span class="lec-current-title" id="lecCurrentTitle"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="brand" id="heroBrand"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="hero-subtitle" id="heroSubtitle"></p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabsWrap">
+    <div class="nav-tabs-inner" id="navTabs"></div>
+    <div class="nav-scroll-hint" id="navScrollHint">‹</div>
+  </nav>
+
+  <main id="mainContent"></main>
+
+  <footer>
+    <div class="brand-name" id="footerBrand"></div>
+    <p style="margin-top: 10px; opacity: 0.7;" id="footerLine1"></p>
+    <p style="margin-top: 5px; opacity: 0.5; font-size: 13px;" id="footerLine2"></p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   LECTURE CATALOG (فهرس الملفات)
+   ============================================================ */
+const LECTURES = [
+  { file: 'data_Amino_Acids.js',  title: 'الحموض الأمينية والبروتينات', subtitle: 'Amino Acids & Proteins', icon: '🧬' },
+  { file: 'data_hormones.js',     title: 'الهرمونات',                    subtitle: 'Hormones & Endocrinology', icon: '🧪' },
+  { file: 'data_Minerals.js',     title: 'المعادن',                       subtitle: 'Minerals', icon: '⚙️' },
+  { file: 'data_Nucleic_acids.js',title: 'الحموض النووية والنكليوتيدات', subtitle: 'Nucleic Acids', icon: '🧫' },
+  { file: 'data_Sugars.js',       title: 'السكريات',                      subtitle: 'Saccharides', icon: '🍬' },
+  { file: 'dataEnzymes.js',       title: 'الأنزيمات',                     subtitle: 'Enzymes', icon: '🧠' },
+  { file: 'dataGrease.js',        title: 'الشحوم',                        subtitle: 'Lipids', icon: '🫧' },
+  { file: 'vitamins_data.js',     title: 'الفيتامينات',                   subtitle: 'Vitamins', icon: '💊' },
+];
+
+let multiMode = false;
+let selectedFiles = new Set();
+let loadedLectures = []; // [{ data, file, meta }]
+let combinedTabs = [];
+
+/* ============================================================
+   QUIZ STATE (kept global so onclick handlers work)
+   ============================================================ */
+let questions = [];
+let answered = {};
+let correctCount = 0;
+let questionsRendered = false;
+let quizInitialized = false;
+
+/* ============================================================
+   BLOCK RENDERER
+   ============================================================ */
+function renderBlocks(blocks) {
+  if (!blocks) return '';
+  return blocks.map(renderBlock).join('');
+}
+
+function renderBlock(block) {
+  if (typeof block === 'string') return block;
+  if (!block || !block.type) return '';
+
+  const style = block.inlineStyle ? ' style="' + block.inlineStyle + '"' : '';
+
+  switch (block.type) {
+    case 'heading':
+      return '<h3' + style + '>' + (block.text || '') + '</h3>';
+
+    case 'subheading':
+      return '<h4' + style + '>' + (block.text || '') + '</h4>';
+
+    case 'paragraph':
+      return '<p' + style + '>' + (block.html || '') + '</p>';
+
+    case 'list': {
+      const cls = block.style === 'fancy' ? ' class="fancy"' : '';
+      const items = (block.items || []).map(it => '<li>' + it + '</li>').join('');
+      return '<ul' + cls + style + '>' + items + '</ul>';
+    }
+
+    case 'ordered-list': {
+      const items = (block.items || []).map(it => '<li>' + it + '</li>').join('');
+      return '<ol' + style + '>' + items + '</ol>';
+    }
+
+    case 'card': {
+      let cls = 'card';
+      if (block.highlight) cls += ' card-highlight';
+      return '<div class="' + cls + '"' + style + '>' + renderBlocks(block.blocks) + '</div>';
+    }
+
+    case 'info-box': {
+      let cls = 'info-box';
+      if (block.variant && block.variant !== 'default') cls += ' ' + block.variant;
+      const inner = block.html != null ? block.html : renderBlocks(block.blocks);
+      return '<div class="' + cls + '"' + style + '>' + inner + '</div>';
+    }
+
+    case 'flow-steps': {
+      return (block.steps || []).map((step, i) =>
+        '<div class="flow-step"><div class="flow-step-num">' + (i + 1) + '</div><div>' + step + '</div></div>'
+      ).join('');
+    }
+
+    case 'compare-grid': {
+      const cards = (block.cards || []).map(c => {
+        if (c.plain) {
+          const cs = c.inlineStyle ? ' style="' + c.inlineStyle + '"' : '';
+          const head = c.title ? '<h4>' + c.title + '</h4>' : '';
+          return '<div' + cs + '>' + head + renderBlocks(c.blocks) + '</div>';
+        }
+        let ccls = 'compare-card';
+        if (c.variant) ccls += ' ' + c.variant;
+        const head = c.title ? '<h4>' + c.title + '</h4>' : '';
+        return '<div class="' + ccls + '">' + head + renderBlocks(c.blocks) + '</div>';
+      }).join('');
+      return '<div class="compare-grid"' + style + '>' + cards + '</div>';
+    }
+
+    case 'table': {
+      const headers = (block.headers || []).map(h => '<th>' + h + '</th>').join('');
+      const rows = (block.rows || []).map(row =>
+        '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>'
+      ).join('');
+      return '<div class="table-wrap"><table><thead><tr>' + headers + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+
+    case 'mindmap': {
+      const branches = (block.branches || []).map(br =>
+        '<div class="mindmap-branch"><h5><span class="icon">' + br.icon + '</span>' + br.title + '</h5><ul>' +
+        (br.items || []).map(it => '<li>' + it + '</li>').join('') +
+        '</ul></div>'
+      ).join('');
+      return '<div class="mindmap"><div class="mindmap-center">' + block.center + '</div><div class="mindmap-branches">' + branches + '</div></div>';
+    }
+
+    case 'html':
+      return block.html || '';
+
+    default:
+      console.warn('Unknown block type:', block.type);
+      return '';
+  }
+}
+
+/* ============================================================
+   LIBRARY RENDERER
+   ============================================================ */
+function renderLibrary() {
+  const grid = document.getElementById('lecturesGrid');
+  document.getElementById('libCount').textContent = LECTURES.length;
+  grid.innerHTML = '';
+  LECTURES.forEach((lec, idx) => {
+    const card = document.createElement('div');
+    card.className = 'lecture-card';
+    card.dataset.file = lec.file;
+    card.innerHTML =
+      '<div class="lec-num">' + (idx + 1) + '</div>' +
+      '<div class="lec-check"></div>' +
+      '<div class="lec-icon">' + lec.icon + '</div>' +
+      '<div class="lec-title">' + lec.title + '</div>' +
+      '<div class="lec-subtitle">' + lec.subtitle + '</div>' +
+      '<button class="lec-open">📖 فتح المحاضرة</button>';
+    card.addEventListener('click', (e) => {
+      if (multiMode) {
+        toggleSelect(lec.file, card);
+      } else {
+        openLectures([lec.file]);
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+function toggleMultiMode() {
+  multiMode = !multiMode;
+  document.getElementById('libraryView').classList.toggle('multi-mode', multiMode);
+  document.getElementById('multiToggleBtn').textContent = multiMode ? 'إلغاء' : 'اختيار متعدد';
+  document.getElementById('openSelectedBtn').style.display = multiMode ? '' : 'none';
+  if (!multiMode) {
+    selectedFiles.clear();
+    document.querySelectorAll('.lecture-card.selected').forEach(c => c.classList.remove('selected'));
+    document.getElementById('selectedCount').textContent = '0';
+  }
+}
+
+function toggleSelect(file, card) {
+  if (selectedFiles.has(file)) {
+    selectedFiles.delete(file);
+    card.classList.remove('selected');
+  } else {
+    selectedFiles.add(file);
+    card.classList.add('selected');
+  }
+  document.getElementById('selectedCount').textContent = selectedFiles.size;
+}
+
+function openSelected() {
+  if (selectedFiles.size === 0) {
+    alert('اختر محاضرة وحدة على الأقل');
+    return;
+  }
+  openLectures(Array.from(selectedFiles));
+}
+
+function backToLibrary() {
+  document.getElementById('lectureView').classList.remove('active');
+  document.getElementById('libraryView').classList.remove('hidden');
+  document.getElementById('pageTitle').textContent = 'مكتبة المحاضرات - MY EXAMS';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ============================================================
+   DYNAMIC LECTURE LOADING
+   ============================================================ */
+function loadLectureScript(file) {
+  return new Promise((resolve, reject) => {
+    window.LECTURE_DATA = null;
+    const old = document.querySelector('script[data-lec="' + file + '"]');
+    if (old) old.remove();
+    const script = document.createElement('script');
+    script.src = file + '?t=' + Date.now();
+    script.dataset.lec = file;
+    script.onload = () => {
+      const data = window.LECTURE_DATA;
+      window.LECTURE_DATA = null;
+      if (!data) reject(new Error('LECTURE_DATA غير موجود في ' + file));
+      else resolve(data);
+    };
+    script.onerror = () => reject(new Error('فشل تحميل الملف ' + file));
+    document.head.appendChild(script);
+  });
+}
+
+async function openLectures(files) {
+  document.getElementById('libraryView').classList.add('hidden');
+  document.getElementById('lectureView').classList.add('active');
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '<div class="loading">جاري تحميل المحاضرات...</div>';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  loadedLectures = [];
+  try {
+    for (const file of files) {
+      const data = await loadLectureScript(file);
+      loadedLectures.push({ file, data });
+    }
+  } catch (err) {
+    main.innerHTML = '<div style="padding:40px;text-align:center;color:var(--red)"><h2>⚠ ' + err.message + '</h2></div>';
+    return;
+  }
+
+  if (loadedLectures.length === 1) {
+    renderSingleLecture(loadedLectures[0].data);
+  } else {
+    renderCombinedLectures(loadedLectures);
+  }
+}
+
+/* ============================================================
+   SINGLE LECTURE RENDERER
+   ============================================================ */
+function renderSingleLecture(data) {
+  const meta = data.meta || {};
+
+  document.getElementById('pageTitle').textContent = meta.pageTitle || meta.title || 'MY EXAMS';
+  document.getElementById('lecCurrentTitle').textContent = meta.title || '';
+  document.getElementById('heroBrand').textContent = meta.brand || '';
+  document.getElementById('heroTitle').textContent = meta.title || '';
+  document.getElementById('heroSubtitle').textContent = meta.subtitle || '';
+  const heroMeta = document.getElementById('heroMeta');
+  heroMeta.innerHTML = '';
+  (meta.metaItems || []).forEach(item => {
+    const span = document.createElement('span');
+    span.className = 'meta-item';
+    span.textContent = (item.icon ? item.icon + ' ' : '') + (item.text || '');
+    heroMeta.appendChild(span);
+  });
+
+  const footer = meta.footer || {};
+  document.getElementById('footerBrand').textContent = footer.brand || '';
+  document.getElementById('footerLine1').textContent = footer.line1 || '';
+  document.getElementById('footerLine2').textContent = footer.line2 || '';
+
+  const tabs = data.tabs || [];
+  const navTabs = document.getElementById('navTabs');
+  navTabs.innerHTML = '';
+  tabs.forEach((tab, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-tab' + (idx === 0 ? ' active' : '');
+    btn.dataset.section = tab.id;
+    btn.textContent = (tab.icon ? tab.icon + ' ' : '') + (tab.label || '');
+    navTabs.appendChild(btn);
+  });
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const sections = data.sections || [];
+  sections.forEach((section, idx) => {
+    const sec = document.createElement('section');
+    sec.className = 'section' + (idx === 0 ? ' active' : '');
+    sec.id = section.id;
+    let html = '<h2>' + (section.title || '') + '</h2>';
+    if (section.intro) html += '<p class="section-intro">' + section.intro + '</p>';
+    html += renderBlocks(section.blocks);
+    sec.innerHTML = html;
+    main.appendChild(sec);
+  });
+
+  questions = data.quiz || [];
+  if (questions.length > 0) {
+    appendQuizSection(data.quizMeta || {}, main);
+  }
+
+  resetQuizState();
+  setupTabs();
+}
+
+/* ============================================================
+   COMBINED (MULTI) LECTURES RENDERER
+   ============================================================ */
+function renderCombinedLectures(lectures) {
+  document.getElementById('pageTitle').textContent = 'محاضرات مجمّعة - MY EXAMS';
+  document.getElementById('lecCurrentTitle').textContent = lectures.length + ' محاضرات مجمّعة';
+  document.getElementById('heroBrand').textContent = 'M Y · E X A M S';
+  document.getElementById('heroTitle').textContent = 'محاضرات مجمّعة (' + lectures.length + ')';
+  document.getElementById('heroSubtitle').textContent = lectures.map(l => l.data.meta.title).join(' · ');
+  document.getElementById('heroMeta').innerHTML =
+    '<span class="meta-item">📚 ' + lectures.length + ' محاضرات</span>' +
+    '<span class="meta-item">🎓 جامعة الحواش الخاصة HPU</span>';
+  document.getElementById('footerBrand').textContent = 'M Y · E X A M S';
+  document.getElementById('footerLine1').textContent = 'منصة تعليمية - جامعة الحواش الخاصة';
+  document.getElementById('footerLine2').textContent = 'محاضرات مجمّعة';
+
+  // Build combined tabs: each lecture becomes one top-level tab
+  const navTabs = document.getElementById('navTabs');
+  navTabs.innerHTML = '';
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  lectures.forEach((lec, lecIdx) => {
+    const data = lec.data;
+    const meta = data.meta || {};
+    const tabId = 'lec_' + lecIdx;
+
+    // Top tab for this lecture
+    const btn = document.createElement('button');
+    btn.className = 'nav-tab' + (lecIdx === 0 ? ' active' : '');
+    btn.dataset.section = tabId;
+    btn.textContent = '📖 ' + (meta.title || '');
+    navTabs.appendChild(btn);
+
+    // Container section for this lecture
+    const lecSec = document.createElement('section');
+    lecSec.className = 'section' + (lecIdx === 0 ? ' active' : '');
+    lecSec.id = tabId;
+
+    // Lecture divider header
+    let html = '<div class="lecture-divider">📖 ' + (meta.title || '') + '</div>';
+    html += '<p class="section-intro">' + (meta.subtitle || '') + '</p>';
+
+    // Render every section of this lecture sequentially (all in one view)
+    (data.sections || []).forEach((section) => {
+      html += '<h2>' + (section.title || '') + '</h2>';
+      if (section.intro) html += '<p class="section-intro">' + section.intro + '</p>';
+      html += renderBlocks(section.blocks);
+    });
+
+    // Append quiz inline if exists
+    if ((data.quiz || []).length > 0) {
+      const qm = data.quizMeta || {};
+      html += '<h2 style="margin-top:35px">' + (qm.title || 'بنك الأسئلة') + '</h2>';
+      html += '<p class="section-intro">' + (qm.intro || '') + '</p>';
+      html += '<div id="quizBox_' + lecIdx + '"></div>';
+    }
+
+    lecSec.innerHTML = html;
+    main.appendChild(lecSec);
+
+    // Render the quiz of this lecture inline (independent state per lecture)
+    if ((data.quiz || []).length > 0) {
+      renderInlineQuiz(data.quiz, 'quizBox_' + lecIdx);
+    }
+  });
+
+  setupTabs();
+}
+
+/* Append the standalone quiz section (single-lecture mode) */
+function appendQuizSection(quizMeta, main) {
+  const quizSec = document.createElement('section');
+  quizSec.className = 'section';
+  quizSec.id = 'quiz';
+  quizSec.innerHTML =
+    '<h2>' + (quizMeta.title || 'بنك الأسئلة') + '</h2>' +
+    '<p class="section-intro">' + (quizMeta.intro || 'أسئلة مستخرجة من محتوى المحاضرة') + '</p>' +
+    '<div class="quiz-controls">' +
+      '<div class="quiz-stats">' +
+        '<div class="stat">السؤال: <strong id="currentQ">0</strong>/<strong id="totalQ">0</strong></div>' +
+        '<div class="stat">الصحيحة: <strong id="correctQ">0</strong></div>' +
+      '</div>' +
+      '<button class="btn" onclick="showAllAnswers()">كشف كل الإجابات</button>' +
+      '<button class="btn btn-outline" onclick="resetQuiz()">إعادة البدء</button>' +
+    '</div>' +
+    '<div class="score-display" id="scoreDisplay">' +
+      '<div>نتيجتك</div>' +
+      '<div class="big-score" id="finalScore">0%</div>' +
+      '<div id="scoreMsg"></div>' +
+    '</div>' +
+    '<div id="questionsContainer"></div>';
+  main.appendChild(quizSec);
+}
+
+function resetQuizState() {
+  questions = window.LECTURE_QUIZ_OVERRIDE || questions;
+  answered = {};
+  correctCount = 0;
+  questionsRendered = false;
+  quizInitialized = false;
+}
+
+/* ============================================================
+   QUIZ LOGIC
+   ============================================================ */
+/* ============================================================
+   INLINE QUIZ (used in combined-lectures view, independent state)
+   ============================================================ */
+function renderInlineQuiz(quizArr, containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+  const localAnswered = {};
+  let localCorrect = 0;
+
+  let cardsHtml = '';
+  quizArr.forEach((q, idx) => {
+    cardsHtml += '<div class="question-card" id="' + containerId + '_q_' + idx + '">';
+    cardsHtml += '<div class="q-header"><div style="display:flex;gap:10px;align-items:center;flex:1;flex-wrap:wrap"><div class="q-num">' + (idx + 1) + '</div><div class="q-type">' + q.type + ' - ' + q.category + '</div></div></div>';
+    if (q.case) cardsHtml += '<div class="case-text"><strong>📋 الحالة:</strong> ' + q.case + '</div>';
+    cardsHtml += '<div class="q-text">' + q.q + '</div>';
+
+    if (q.type === 'صح/خطأ') {
+      cardsHtml += '<div class="tf-options">';
+      q.options.forEach((opt, i) => {
+        cardsHtml += '<div class="tf-option" data-q="' + idx + '" data-i="' + i + '">' + opt + '</div>';
+      });
+      cardsHtml += '</div>';
+    } else {
+      cardsHtml += '<div class="options">';
+      q.options.forEach((opt, i) => {
+        cardsHtml += '<div class="option" data-q="' + idx + '" data-i="' + i + '"><div class="option-letter">' + letters[i] + '</div><div>' + opt + '</div></div>';
+      });
+      cardsHtml += '</div>';
+    }
+
+    cardsHtml += '<div class="explanation" id="' + containerId + '_exp_' + idx + '"><strong>✅ التفسير:</strong>' + q.exp + '</div>';
+    cardsHtml += '</div>';
+  });
+
+  box.innerHTML =
+    '<div class="quiz-controls">' +
+      '<div class="quiz-stats">' +
+        '<div class="stat">السؤال: <strong class="ic-cur">0</strong>/<strong>' + quizArr.length + '</strong></div>' +
+        '<div class="stat">الصحيحة: <strong class="ic-correct">0</strong></div>' +
+      '</div>' +
+    '</div>' +
+    cardsHtml;
+
+  box.addEventListener('click', function(e) {
+    const target = e.target.closest('.option, .tf-option');
+    if (!target) return;
+    const qIdx = parseInt(target.dataset.q);
+    const iIdx = parseInt(target.dataset.i);
+    if (localAnswered[qIdx] !== undefined) return;
+    localAnswered[qIdx] = iIdx;
+    const q = quizArr[qIdx];
+    const card = document.getElementById(containerId + '_q_' + qIdx);
+    card.querySelectorAll('.option, .tf-option').forEach((opt) => {
+      const optI = parseInt(opt.dataset.i);
+      if (optI === q.correct) opt.classList.add('correct');
+      else if (optI === iIdx && iIdx !== q.correct) opt.classList.add('wrong');
+      opt.style.pointerEvents = 'none';
+    });
+    document.getElementById(containerId + '_exp_' + qIdx).classList.add('show');
+    if (iIdx === q.correct) localCorrect++;
+    box.querySelector('.ic-correct').textContent = localCorrect;
+    box.querySelector('.ic-cur').textContent = Object.keys(localAnswered).length;
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  document.getElementById('totalQ').textContent = questions.length;
+  document.getElementById('currentQ').textContent = '0';
+
+  const frag = document.createDocumentFragment();
+  const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+
+  questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q-' + idx;
+
+    let html = '<div class="q-header"><div style="display:flex;gap:10px;align-items:center;flex:1;flex-wrap:wrap"><div class="q-num">' + (idx + 1) + '</div><div class="q-type">' + q.type + ' - ' + q.category + '</div></div></div>';
+
+    if (q.case) {
+      html += '<div class="case-text"><strong>📋 الحالة:</strong> ' + q.case + '</div>';
+    }
+
+    html += '<div class="q-text">' + q.q + '</div>';
+
+    if (q.type === 'صح/خطأ') {
+      html += '<div class="tf-options">';
+      q.options.forEach((opt, i) => {
+        html += '<div class="tf-option" data-q="' + idx + '" data-i="' + i + '">' + opt + '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="options">';
+      q.options.forEach((opt, i) => {
+        html += '<div class="option" data-q="' + idx + '" data-i="' + i + '"><div class="option-letter">' + letters[i] + '</div><div>' + opt + '</div></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="explanation" id="exp-' + idx + '"><strong>✅ التفسير:</strong>' + q.exp + '</div>';
+
+    card.innerHTML = html;
+    frag.appendChild(card);
+  });
+
+  container.appendChild(frag);
+
+  if (!questionsRendered) {
+    container.addEventListener('click', function(e) {
+      const target = e.target.closest('.option, .tf-option');
+      if (target) handleAnswer(target);
+    });
+    questionsRendered = true;
+  }
+}
+
+function handleAnswer(el) {
+  const qIdx = parseInt(el.dataset.q);
+  const iIdx = parseInt(el.dataset.i);
+
+  if (answered[qIdx] !== undefined) return;
+  answered[qIdx] = iIdx;
+
+  const q = questions[qIdx];
+  const card = document.getElementById('q-' + qIdx);
+
+  card.querySelectorAll('.option, .tf-option').forEach((opt) => {
+    const optI = parseInt(opt.dataset.i);
+    if (optI === q.correct) {
+      opt.classList.add('correct');
+    } else if (optI === iIdx && iIdx !== q.correct) {
+      opt.classList.add('wrong');
+    }
+    opt.style.pointerEvents = 'none';
+  });
+
+  document.getElementById('exp-' + qIdx).classList.add('show');
+
+  if (iIdx === q.correct) correctCount++;
+  document.getElementById('correctQ').textContent = correctCount;
+  document.getElementById('currentQ').textContent = Object.keys(answered).length;
+
+  if (Object.keys(answered).length === questions.length) {
+    showFinalScore();
+  }
+}
+
+function showFinalScore() {
+  const pct = Math.round((correctCount / questions.length) * 100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  let msg = '';
+  if (pct >= 90) msg = '🎉 ممتاز! أداء استثنائي';
+  else if (pct >= 75) msg = '👏 جيد جداً، جاهز للفحص';
+  else if (pct >= 60) msg = '👍 جيد، راجع النقاط الضعيفة';
+  else msg = '💪 تحتاج لمزيد من المراجعة';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreDisplay').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showAllAnswers() {
+  questions.forEach((q, idx) => {
+    if (answered[idx] !== undefined) return;
+    const card = document.getElementById('q-' + idx);
+    if (!card) return;
+    card.querySelectorAll('.option, .tf-option').forEach(opt => {
+      const i = parseInt(opt.dataset.i);
+      if (i === q.correct) opt.classList.add('correct');
+      opt.style.pointerEvents = 'none';
+    });
+    document.getElementById('exp-' + idx).classList.add('show');
+    answered[idx] = -1;
+  });
+  document.getElementById('currentQ').textContent = questions.length;
+}
+
+function resetQuiz() {
+  answered = {};
+  correctCount = 0;
+  document.getElementById('correctQ').textContent = '0';
+  document.getElementById('currentQ').textContent = '0';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  renderQuestions();
+}
+
+function initQuizIfNeeded() {
+  if (!quizInitialized && questions.length > 0) {
+    renderQuestions();
+    quizInitialized = true;
+  }
+}
+
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+function setupTabs() {
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      const sectionId = tab.dataset.section;
+      const sec = document.getElementById(sectionId);
+      if (sec) sec.classList.add('active');
+      if (sectionId === 'quiz') initQuizIfNeeded();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // مراقبة سحب التابات لإخفاء/إظهار التلميحات
+  const tabsInner = document.getElementById('navTabs');
+  const tabsWrap = document.getElementById('navTabsWrap');
+  const hint = document.getElementById('navScrollHint');
+
+  if (tabsInner && tabsWrap) {
+    function updateScrollState() {
+      const scrollLeft = Math.abs(tabsInner.scrollLeft); // RTL ممكن يكون قيمة سالبة
+      const maxScroll = tabsInner.scrollWidth - tabsInner.clientWidth;
+      const isScrollable = maxScroll > 5;
+
+      if (!isScrollable) {
+        tabsWrap.classList.add('scrolled-start', 'scrolled-end', 'scrolled');
+        if (hint) hint.style.display = 'none';
+        return;
+      }
+
+      // أخفي السهم بعد ما يبدأ المستخدم يسحب
+      if (scrollLeft > 10) {
+        tabsWrap.classList.add('scrolled');
+      }
+
+      // أخفي التدرج لما يوصل لطرف معيّن
+      if (scrollLeft < 5) {
+        tabsWrap.classList.add('scrolled-start');
+      } else {
+        tabsWrap.classList.remove('scrolled-start');
+      }
+
+      if (scrollLeft >= maxScroll - 5) {
+        tabsWrap.classList.add('scrolled-end');
+      } else {
+        tabsWrap.classList.remove('scrolled-end');
+      }
+    }
+
+    tabsInner.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    setTimeout(updateScrollState, 100);
+
+    // اخفي السهم تلقائياً بعد 5 ثواني حتى لو المستخدم ما سحب
+    setTimeout(() => {
+      tabsWrap.classList.add('scrolled');
+    }, 5000);
+  }
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+renderLibrary();
+</script>
+
+</body>
+</html>
